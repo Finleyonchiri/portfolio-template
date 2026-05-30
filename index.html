@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finley O. Nyabuga — Web Developer & Digital Creator</title>
+  <meta name="description" content="Finley Nyabuga — 3rd year CS student at Maseno University. Full-stack web developer, creator of Tales Online (talesme.top).">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 6rem;
+    }
+    .hero__grid-lines { z-index: 0; }
+    .hero__mesh       { z-index: 0; }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s var(--ease-expo) 0.2s both;
+    }
+    .hero__eyebrow-line {
+      width: 50px; height: 1px;
+      background: var(--green);
+    }
+
+    .hero__headline {
+      animation: fadeUp 0.9s var(--ease-expo) 0.3s both;
+    }
+    .hero__headline .line {
+      display: block;
+      overflow: hidden;
+    }
+    .hero__headline .line span {
+      display: block;
+      animation: slideUp 0.9s var(--ease-expo) both;
+    }
+    .hero__headline .line:nth-child(1) span { animation-delay: 0.35s; }
+    .hero__headline .line:nth-child(2) span { animation-delay: 0.5s; }
+    .hero__headline .line:nth-child(3) span { animation-delay: 0.65s; }
+
+    .hero__name { color: var(--green); }
+
+    .hero__sub {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.9;
+      margin-top: 2rem;
+      animation: fadeUp 0.9s var(--ease-expo) 0.8s both;
+    }
+    .hero__sub strong { color: var(--white); font-weight: 400; }
+
+    .hero__actions {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.9s var(--ease-expo) 0.95s both;
+    }
+
+    .hero__image-col {
+      position: absolute;
+      right: clamp(2rem, 8vw, 8rem);
+      top: 50%;
+      transform: translateY(-50%);
+      animation: fadeRight 1.1s var(--ease-expo) 0.5s both;
+    }
+
+    .hero__img-wrapper {
+      position: relative;
+      width: clamp(260px, 28vw, 380px);
+    }
+
+    .hero__img-bg {
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(circle, rgba(99,228,133,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: breathe 4s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50%       { transform: scale(1.08); opacity: 1; }
+    }
+
+    .hero__img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 50% 50% 40% 40% / 55% 55% 45% 45%;
+      border: 2px solid rgba(99,228,133,0.25);
+      filter: grayscale(20%) contrast(1.05);
+      position: relative;
+      z-index: 1;
+      transition: filter 0.5s;
+    }
+    .hero__img-wrapper:hover .hero__img {
+      filter: grayscale(0%) contrast(1.1);
+    }
+
+    .hero__badge {
+      position: absolute;
+      bottom: 10%;
+      left: -30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      animation: float 3s ease-in-out infinite;
+      z-index: 2;
+      box-shadow: var(--shadow);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+    .hero__badge-icon { font-size: 1.4rem; }
+    .hero__badge-text strong { display: block; font-size: 0.85rem; color: var(--white); }
+    .hero__badge-text span { font-size: 0.7rem; color: var(--muted); }
+
+    .hero__badge-2 {
+      position: absolute;
+      top: 12%;
+      right: -20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      font-size: 0.75rem;
+      color: var(--green);
+      animation: float 3.5s ease-in-out 0.5s infinite;
+      z-index: 2;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .online-dot {
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .hero__scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeIn 1s 1.8s both;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--green), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── ABOUT PREVIEW ───────────────────────────────────── */
+    .about-preview {
+      background: var(--bg2);
+    }
+    .about-preview__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(3rem, 8vw, 8rem);
+      align-items: center;
+    }
+    .about-preview__img-stack {
+      position: relative;
+      height: 500px;
+    }
+    .about-preview__img-main,
+    .about-preview__img-accent {
+      position: absolute;
+      object-fit: cover;
+    }
+    .about-preview__img-main {
+      width: 75%;
+      height: 420px;
+      bottom: 0; left: 0;
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+      filter: grayscale(15%);
+    }
+    .about-preview__img-accent {
+      width: 55%;
+      height: 250px;
+      top: 0; right: 0;
+      border-radius: 12px;
+      border: 3px solid var(--bg2);
+      filter: grayscale(10%);
+      object-position: top;
+    }
+    .about-preview__frame {
+      position: absolute;
+      bottom: 15%; right: 15%;
+      width: 60px; height: 60px;
+      border: 2px solid var(--green);
+      border-radius: 4px;
+      animation: rotate3d 8s linear infinite;
+    }
+    @keyframes rotate3d {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .about-preview__counter-card {
+      position: absolute;
+      top: 30%; right: -15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      z-index: 2;
+    }
+
+    .about-preview__body p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+    .about-preview__body p strong { color: var(--white); }
+    .about-preview__body p a {
+      color: var(--green);
+      border-bottom: 1px solid rgba(99,228,133,0.3);
+      transition: border-color 0.2s;
+    }
+    .about-preview__body p a:hover { border-color: var(--green); }
+
+    .about-preview__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.5rem 0;
+    }
+
+    /* ── SERVICES SECTION ────────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      transition: border-color 0.3s, transform 0.4s var(--ease-expo), box-shadow 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--green), var(--sky));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease-expo);
+    }
+    .service-card:hover {
+      border-color: var(--border);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--glow);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 56px; height: 56px;
+      background: var(--green-glow);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .service-card h3 {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+    }
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    /* ── MINI PROJECTS PREVIEW ───────────────────────────── */
+    .projects-preview__grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 1.5rem;
+    }
+    .project-feature {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.4s, box-shadow 0.4s;
+    }
+    .project-feature:hover {
+      border-color: var(--border);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow), var(--glow);
+    }
+    .project-feature__img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      filter: saturate(0.8);
+      transition: filter 0.4s, transform 0.5s;
+      display: block;
+    }
+    .project-feature:hover .project-feature__img {
+      filter: saturate(1.1);
+      transform: scale(1.03);
+    }
+    .project-feature__img-wrap { overflow: hidden; }
+    .project-feature__body { padding: 2rem; }
+    .project-feature__body h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .project-feature__body p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-side-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .project-side-item {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.3s, transform 0.3s;
+      flex: 1;
+    }
+    .project-side-item:hover {
+      border-color: var(--border);
+      transform: translateX(5px);
+    }
+    .project-side-item__img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      filter: saturate(0.7);
+      transition: filter 0.3s;
+    }
+    .project-side-item:hover .project-side-item__img { filter: saturate(1); }
+    .project-side-item__body { padding: 1.2rem; flex: 1; }
+    .project-side-item__body h4 {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .project-side-item__body p { color: var(--muted); font-size: 0.8rem; }
+
+    /* ── CTA BAND ─────────────────────────────────────────── */
+    .cta-band {
+      background: var(--bg2);
+      border-top: 1px solid var(--border2);
+      border-bottom: 1px solid var(--border2);
+      text-align: center;
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band__bg-text {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: clamp(6rem, 18vw, 18rem);
+      color: rgba(255,255,255,0.02);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.1em;
+    }
+    .cta-band h2 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .cta-band p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      position: relative;
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────────────── */
+    @keyframes fadeUp   { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn   { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeRight{ from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideUp  { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    /* ── RESPONSIVE HERO ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero__image-col { display: none; }
+      .about-preview__grid { grid-template-columns: 1fr; }
+      .about-preview__img-stack { height: 320px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .projects-preview__grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .hero__actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- CURSOR -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">FON<span>.</span></a>
+        <ul class="nav__links">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="nav__cta">Hire Me</a>
+        <button class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="nav__mobile">
+    <a href="index.html#about">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <!--  HERO                                               -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="grid-lines hero__grid-lines"></div>
+    <div class="mesh-bg hero__mesh"></div>
+
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__eyebrow">
+          <div class="hero__eyebrow-line"></div>
+          <span class="label">Available for freelance</span>
+          <div class="online-dot"></div>
+        </div>
+
+        <div class="hero__headline display-xl">
+          <div class="line"><span>BUILDING</span></div>
+          <div class="line"><span class="hero__name">DIGITAL</span></div>
+          <div class="line"><span>FUTURES</span></div>
+        </div>
+
+        <p class="hero__sub">
+          Hi, I'm <strong>Finley Nyabuga</strong> — a <strong>self-taught developer</strong> and
+          third-year Interior Design student with a strong focus on <strong>IT</strong>.
+          Founder of <a href="https://talesme.top" target="_blank" rel="noopener">Tales Online</a> —
+          where technology meets storytelling.
+        </p>
+
+        <div class="hero__actions">
+          <a href="projects.html" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            View Projects
+          </a>
+          <a href="contact.html" class="btn btn-ghost">Let's Work Together</a>
+        </div>
+      </div>
+
+      <!-- FLOATING IMAGE -->
+      <div class="hero__image-col">
+        <div class="hero__img-wrapper">
+          <div class="hero__img-bg"></div>
+          <img
+            src="golf.jpeg"
+            alt="Finley Nyabuga"
+            class="hero__img"
+          />
+          <div class="hero__badge">
+            <div class="hero__badge-icon">🎓</div>
+            <div class="hero__badge-text">
+              <strong>Interior Design</strong>
+              <span>Year 3 + IT</span>
+            </div>
+          </div>
+          <div class="hero__badge-2">
+            <div class="online-dot"></div>
+            Open to work
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE BAND -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <span class="marquee-item">React <span class="dot"></span></span>
+      <span class="marquee-item">Node.js <span class="dot"></span></span>
+      <span class="marquee-item">TypeScript <span class="dot"></span></span>
+      <span class="marquee-item">Python <span class="dot"></span></span>
+      <span class="marquee-item">PostgreSQL <span class="dot"></span></span>
+      <span class="marquee-item">UI/UX Design <span class="dot"></span></span>
+      <span class="marquee-item">Tailwind CSS <span class="dot"></span></span>
+      <span class="marquee-item">MongoDB <span class="dot"></span></span>
+      <span class="marquee-item">Next.js <span class="dot"></span></span>
+      <span class="marquee-item">Docker <span class="dot"></span></span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <!--  ABOUT PREVIEW                                      -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <section class="section about-preview" id="about">
+    <div class="container">
+      <div class="about-preview__grid">
+        <div class="about-preview__img-stack reveal-left">
+          <img
+            src="https://images.unsplash.com/photo-1555066931-4365d14431b9?w=700&q=80"
+            alt="Coding"
+            class="about-preview__img-main"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80"
+            alt="Finley profile"
+            class="about-preview__img-accent"
+          />
+          <div class="about-preview__frame"></div>
+          <div class="about-preview__counter-card">
+            <div class="stat-number" data-count="12" data-suffix="+">0+</div>
+            <div class="stat-label">Projects Shipped</div>
+          </div>
+        </div>
+
+        <div class="about-preview__body">
+          <div class="section-label reveal">
+            <span class="label">About Me</span>
+          </div>
+
+          <h2 class="display-md reveal delay-1">
+            CODE, CRAFT<br>&amp; <em class="serif" style="color:var(--green)">Curiosity</em>
+          </h2>
+
+          <p class="reveal delay-2">
+            I'm a passionate developer from Kenya who believes in building technology that
+            <strong>actually matters</strong>. Currently in my third year studying
+            Computer Science at Maseno University, I spend my time shipping
+            production-grade web apps, exploring systems architecture, and running
+            <a href="https://talesme.top" target="_blank" rel="noopener">Tales Online</a>.
+          </p>
+          <p class="reveal delay-3">
+            Tales Online is my flagship platform — a creative digital space that merges
+            literature and tech for African storytellers. It's live, growing, and built
+            entirely by me.
+          </p>
+
+          <div class="about-preview__tags reveal delay-3">
+            <span class="tag">Full-Stack Dev</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag">Open Source</span>
+            <span class="tag">Kenya 🇰🇪</span>
+            <span class="tag">Maseno Uni</span>
+          </div>
+
+          <div class="reveal delay-4">
+            <a href="projects.html" class="btn btn-primary">
+              See My Work
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <div style="background:var(--bg3); border-top:1px solid var(--border2); border-bottom:1px solid var(--border2);">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0; text-align:center; padding:3rem 0;">
+        <div style="padding:2rem; border-right:1px solid var(--border2);" class="reveal">
+          <div class="stat-number" data-count="3" data-suffix="rd Year">0</div>
+          <div class="stat-label">CS Student</div>
+        </div>
+        <div style="padding:2rem; border-right:1px solid var(--border2);" class="reveal delay-1">
+          <div class="stat-number" data-count="12" data-suffix="+">0+</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div style="padding:2rem; border-right:1px solid var(--border2);" class="reveal delay-2">
+          <div class="stat-number" data-count="1" data-suffix=" Live Product">0</div>
+          <div class="stat-label">Tales Online</div>
+        </div>
+        <div style="padding:2rem;" class="reveal delay-3">
+          <div class="stat-number" data-count="100" data-suffix="%">0%</div>
+          <div class="stat-label">Committed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <!--  SERVICES                                           -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-label reveal">
+        <span class="label">What I Do</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3rem; flex-wrap:wrap; gap:1rem;">
+        <h2 class="display-md reveal delay-1">SERVICES</h2>
+        <p class="reveal delay-2" style="color:var(--muted); max-width:340px; font-size:0.85rem;">From concept to deployment — I build, design, and scale web products end-to-end.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card tilt-card reveal">
+          <div class="service-icon">⚡</div>
+          <h3>Frontend Development</h3>
+          <p>Pixel-perfect, responsive UIs built with React, Next.js, and modern CSS. Performance-obsessed, accessibility-first.</p>
+        </div>
+        <div class="service-card tilt-card reveal delay-1">
+          <div class="service-icon">🔧</div>
+          <h3>Backend & APIs</h3>
+          <p>Scalable REST/GraphQL APIs, database design, and server architecture with Node.js, Python, and PostgreSQL.</p>
+        </div>
+        <div class="service-card tilt-card reveal delay-2">
+          <div class="service-icon">🎨</div>
+          <h3>UI/UX Design</h3>
+          <p>Clean, user-centered interfaces that convert. Wireframing to high-fidelity prototypes using Figma.</p>
+        </div>
+        <div class="service-card tilt-card reveal delay-1">
+          <div class="service-icon">🚀</div>
+          <h3>Full-Stack Products</h3>
+          <p>End-to-end product development from MVP to production. Auth, payments, dashboards, and beyond.</p>
+        </div>
+        <div class="service-card tilt-card reveal delay-2">
+          <div class="service-icon">🌍</div>
+          <h3>Deployment & DevOps</h3>
+          <p>CI/CD pipelines, Docker, cloud hosting on Vercel, Netlify, and VPS. Your app ships and stays up.</p>
+        </div>
+        <div class="service-card tilt-card reveal delay-3">
+          <div class="service-icon">📖</div>
+          <h3>Content Platforms</h3>
+          <p>Custom CMS, blogging engines, and storytelling platforms. Proven by building Tales Online from scratch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <!--  SKILLS                                             -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <section class="section" id="skills" style="background:var(--bg2);">
+    <div class="container">
+      <div class="section-label reveal"><span class="label">Expertise</span></div>
+      <h2 class="display-md reveal delay-1" style="margin-bottom:3rem;">SKILL STACK</h2>
+
+      <div class="grid-2" style="gap:4rem; align-items:start;">
+        <div>
+          <div class="terminal reveal">
+            <div class="terminal__header">
+              <div class="terminal__dot t-red"></div>
+              <div class="terminal__dot t-amber"></div>
+              <div class="terminal__dot t-green"></div>
+              <span style="margin-left:0.5rem; font-size:0.75rem; color:var(--muted);">finley@maseno:~</span>
+            </div>
+            <div class="terminal__body">
+              <div class="terminal__prompt">whoami</div>
+              <div class="terminal__output">finley_nyabuga · cs_student · full_stack_dev</div>
+              <div class="terminal__prompt" style="margin-top:0.8rem">cat skills.json</div>
+              <div class="terminal__output">{
+  "languages": ["JS", "TS", "Python", "SQL"],
+  "frontend":  ["React", "Next.js", "Tailwind"],
+  "backend":   ["Node", "Express", "FastAPI"],
+  "db":        ["PostgreSQL", "MongoDB"],
+  "tools":     ["Git", "Docker", "Figma"],
+  "currently": "shipping talesme.top 🚀"
+}</div>
+              <div class="terminal__prompt" style="margin-top:0.8rem">_<span class="terminal__cursor"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal delay-1">
+          <div style="display:flex; flex-direction:column; gap:1.8rem;">
+
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+                <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em;">JavaScript / TypeScript</span>
+                <span style="color:var(--green); font-size:0.8rem;">92%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar__fill" data-pct="92"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+                <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em;">React / Next.js</span>
+                <span style="color:var(--green); font-size:0.8rem;">88%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar__fill" data-pct="88"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+                <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em;">Node.js / Express</span>
+                <span style="color:var(--green); font-size:0.8rem;">84%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar__fill" data-pct="84"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+                <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em;">Python / FastAPI</span>
+                <span style="color:var(--green); font-size:0.8rem;">78%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar__fill" data-pct="78"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+                <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em;">PostgreSQL / MongoDB</span>
+                <span style="color:var(--green); font-size:0.8rem;">80%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar__fill" data-pct="80"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+                <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em;">UI/UX · Figma</span>
+                <span style="color:var(--green); font-size:0.8rem;">74%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar__fill" data-pct="74"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+                <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em;">DevOps / Docker</span>
+                <span style="color:var(--green); font-size:0.8rem;">65%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-bar__fill" data-pct="65"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <!--  PROJECTS PREVIEW                                   -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <div class="section-label reveal"><span class="label">Selected Work</span></div>
+          <h2 class="display-md reveal delay-1">PROJECTS</h2>
+        </div>
+        <a href="projects.html" class="btn btn-ghost reveal delay-2">All Projects →</a>
+      </div>
+
+      <div class="projects-preview__grid">
+        <div class="project-feature reveal">
+          <div class="project-feature__img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900&q=80"
+              alt="Tales Online"
+              class="project-feature__img"
+            />
+          </div>
+          <div class="project-feature__body">
+            <span class="label" style="font-size:0.65rem;">Featured · Live</span>
+            <h3>Tales Online</h3>
+            <p>A full-stack content & storytelling platform for African writers. Built with Next.js, Node.js, and PostgreSQL. Live at talesme.top.</p>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+              <span class="tag">Next.js</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Vercel</span>
+            </div>
+            <a href="https://talesme.top" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:0.75rem; padding:0.7rem 1.5rem;">
+              Visit Live Site ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="project-side-list reveal delay-1">
+          <div class="project-side-item">
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&q=80"
+              alt="Dev Project"
+              class="project-side-item__img"
+            />
+            <div class="project-side-item__body">
+              <span class="label" style="font-size:0.62rem; margin-bottom:0.3rem; display:block;">Full Stack</span>
+              <h4>Dev Portfolio CMS</h4>
+              <p>Custom headless CMS powering this portfolio with live editing.</p>
+              <div style="margin-top:0.6rem;">
+                <span class="tag" style="font-size:0.62rem;">React</span>
+                <span class="tag" style="font-size:0.62rem;">Sanity</span>
+              </div>
+            </div>
+          </div>
+          <div class="project-side-item">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&q=80"
+              alt="Analytics"
+              class="project-side-item__img"
+            />
+            <div class="project-side-item__body">
+              <span class="label" style="font-size:0.62rem; margin-bottom:0.3rem; display:block;">Data Viz</span>
+              <h4>Analytics Dashboard</h4>
+              <p>Real-time data dashboard for uni project data visualisation.</p>
+              <div style="margin-top:0.6rem;">
+                <span class="tag" style="font-size:0.62rem;">Python</span>
+                <span class="tag" style="font-size:0.62rem;">D3.js</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════ -->
+  <!--  CTA BAND                                           -->
+  <!-- ════════════════════════════════════════════════════ -->
+  <div class="cta-band">
+    <div class="cta-band__bg-text">HIRE</div>
+    <div class="container" style="position:relative; z-index:1;">
+      <span class="label reveal" style="justify-content:center; display:flex; margin-bottom:1rem;">Let's collaborate</span>
+      <h2 class="reveal delay-1">GOT A PROJECT?<br><span style="color:var(--green)">LET'S BUILD IT.</span></h2>
+      <p class="reveal delay-2">I'm open to freelance work, internships, and exciting collaborations. Based in Kenya — available worldwide.</p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;" class="reveal delay-3">
+        <a href="contact.html" class="btn btn-primary">Start a Conversation</a>
+        <a href="mailto:finley@talesme.top" class="btn btn-ghost">finley@talesme.top</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="grid-3" style="gap:4rem; margin-bottom:0;">
+        <div>
+          <div class="footer__logo">FON<span>.</span></div>
+          <div class="footer__tagline">Code. Create. Connect.</div>
+          <p style="color:var(--muted); font-size:0.8rem; margin-top:1rem; line-height:1.8;">Building digital products from Maseno University, Kenya. Founder of Tales Online.</p>
+        </div>
+        <div>
+          <p class="label" style="margin-bottom:1.2rem;">Navigation</p>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://talesme.top" target="_blank" rel="noopener">Tales Online ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label" style="margin-bottom:1.2rem;">Connect</p>
+          <div class="footer__social">
+            <a href="#" class="social-icon" title="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.419 2.865 8.166 6.839 9.489.5.09.682-.218.682-.484 0-.236-.009-.864-.013-1.695-2.782.602-3.369-1.34-3.369-1.34-.455-1.157-1.11-1.465-1.11-1.465-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.091-.646.349-1.086.635-1.337-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.682-.103-.254-.446-1.27.098-2.647 0 0 .84-.268 2.75 1.026A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.748-1.026 2.748-1.026.546 1.377.202 2.393.1 2.647.64.698 1.028 1.591 1.028 2.682 0 3.841-2.337 4.687-4.565 4.935.359.307.679.917.679 1.852 0 1.335-.012 2.415-.012 2.741 0 .269.18.579.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+            </a>
+            <a href="#" class="social-icon" title="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://talesme.top" target="_blank" rel="noopener" class="social-icon" title="Tales Online">
+              📖
+            </a>
+            <a href="mailto:finley@talesme.top" class="social-icon" title="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+            </a>
+          </div>
+          <p style="color:var(--muted); font-size:0.78rem; margin-top:1.5rem;">Nairobi / Kisumu, Kenya</p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2025 Finley O. Nyabuga. All rights reserved.</span>
+        <span>Built with ❤️ in Kenya · <a href="https://talesme.top" target="_blank" rel="noopener" style="color:var(--green);">talesme.top</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

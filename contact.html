@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Finley O. Nyabuga</title>
+  <meta name="description" content="Get in touch with Finley Nyabuga — web developer available for freelance, internships, and collaborations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── PAGE HERO ──────────────────────────────────────── */
+    .page-hero {
+      padding: 10rem 0 6rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border2);
+    }
+
+    /* ── CONTACT GRID ───────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: clamp(3rem, 8vw, 7rem);
+      align-items: start;
+    }
+
+    /* ── INFO SIDEBAR ───────────────────────────────────── */
+    .contact-info__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border2);
+    }
+    .contact-info__item:first-child { padding-top: 0; }
+    .contact-info__icon {
+      width: 44px; height: 44px;
+      background: var(--green-glow);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-info__label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .contact-info__value {
+      font-size: 0.88rem;
+      color: var(--white);
+    }
+    .contact-info__value a { color: var(--green); transition: opacity 0.2s; }
+    .contact-info__value a:hover { opacity: 0.8; }
+
+    /* availability badge */
+    .availability {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .availability::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--green), var(--sky));
+    }
+    .availability__status {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .availability__status span { font-size: 0.88rem; }
+    .availability p { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── FORM CARD ───────────────────────────────────────── */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 5vw, 3.5rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .form-card::after {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(99,228,133,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .form-card h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 0.5rem;
+    }
+    .form-card__subtitle {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* services checkboxes */
+    .service-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .service-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius);
+      padding: 0.8rem 1rem;
+      cursor: none;
+      transition: border-color 0.2s, background 0.2s;
+      font-size: 0.78rem;
+    }
+    .service-option:hover { border-color: var(--green); background: var(--green-glow); }
+    .service-option input { accent-color: var(--green); width: 14px; height: 14px; }
+
+    /* ── FAQ ────────────────────────────────────────────── */
+    .faq-item {
+      border-bottom: 1px solid var(--border2);
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 1.2rem 0;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      cursor: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--green); }
+    .faq-arrow {
+      width: 20px; height: 20px;
+      border: 1px solid var(--border2);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s, background 0.3s, border-color 0.3s;
+      font-size: 0.8rem;
+    }
+    .faq-item.open .faq-arrow {
+      transform: rotate(45deg);
+      background: var(--green-glow);
+      border-color: var(--green);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s var(--ease-expo);
+    }
+    .faq-item.open .faq-answer { max-height: 200px; }
+    .faq-answer p { color: var(--muted); font-size: 0.83rem; line-height: 1.8; padding-bottom: 1.2rem; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .service-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="progress-bar"></div>
+
+  <!-- NAV -->
+  <nav class="nav scrolled">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">FON<span>.</span></a>
+        <ul class="nav__links">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="nav__cta">Hire Me</a>
+        <button class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav__mobile">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="grid-lines"></div>
+    <div class="mesh-bg"></div>
+    <div class="container">
+      <div class="section-label" style="animation:fadeUp 0.7s var(--ease-expo) both;">
+        <span class="label">Get In Touch</span>
+      </div>
+      <h1 class="display-xl" style="animation:fadeUp 0.8s var(--ease-expo) 0.15s both;">LET'S<br><span style="color:var(--green)">TALK</span></h1>
+      <p style="animation:fadeUp 0.8s var(--ease-expo) 0.3s both; color:var(--muted); max-width:450px; margin-top:1rem;">
+        Have a project, internship offer, or collab idea? I respond within 24 hours.
+      </p>
+    </div>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- LEFT: INFO -->
+          <div>
+            <div class="availability reveal">
+              <div class="availability__status">
+                <div class="online-dot"></div>
+                <span style="color:var(--green); font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase;">Available for Work</span>
+              </div>
+              <p>Open to freelance projects, internships, part-time roles, and interesting collabs. My schedule is currently flexible.</p>
+            </div>
+
+            <div class="contact-info">
+              <div class="contact-info__item reveal delay-1">
+                <div class="contact-info__icon">✉️</div>
+                <div>
+                  <span class="contact-info__label">Email</span>
+                  <div class="contact-info__value">
+                    <a href="mailto:finley@talesme.top">finley@talesme.top</a>
+                  </div>
+                </div>
+              </div>
+              <div class="contact-info__item reveal delay-2">
+                <div class="contact-info__icon">🌍</div>
+                <div>
+                  <span class="contact-info__label">Location</span>
+                  <div class="contact-info__value">Kisumu / Nairobi, Kenya</div>
+                </div>
+              </div>
+              <div class="contact-info__item reveal delay-2">
+                <div class="contact-info__icon">📖</div>
+                <div>
+                  <span class="contact-info__label">Product</span>
+                  <div class="contact-info__value">
+                    <a href="https://talesme.top" target="_blank" rel="noopener">talesme.top ↗</a>
+                  </div>
+                </div>
+              </div>
+              <div class="contact-info__item reveal delay-3">
+                <div class="contact-info__icon">⏱️</div>
+                <div>
+                  <span class="contact-info__label">Response Time</span>
+                  <div class="contact-info__value">Within 24 hours</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social links -->
+            <div style="margin-top:2rem;" class="reveal delay-4">
+              <p class="label" style="margin-bottom:1rem;">Find me online</p>
+              <div class="footer__social">
+                <a href="#" class="social-icon" title="GitHub">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.419 2.865 8.166 6.839 9.489.5.09.682-.218.682-.484 0-.236-.009-.864-.013-1.695-2.782.602-3.369-1.34-3.369-1.34-.455-1.157-1.11-1.465-1.11-1.465-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.091-.646.349-1.086.635-1.337-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.682-.103-.254-.446-1.27.098-2.647 0 0 .84-.268 2.75 1.026A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.748-1.026 2.748-1.026.546 1.377.202 2.393.1 2.647.64.698 1.028 1.591 1.028 2.682 0 3.841-2.337 4.687-4.565 4.935.359.307.679.917.679 1.852 0 1.335-.012 2.415-.012 2.741 0 .269.18.579.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                </a>
+                <a href="#" class="social-icon" title="LinkedIn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a href="https://talesme.top" target="_blank" rel="noopener" class="social-icon">📖</a>
+                <a href="mailto:finley@talesme.top" class="social-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: FORM -->
+          <div class="form-card reveal delay-1">
+            <h2 class="display-md">START A<br><span style="color:var(--green)">PROJECT</span></h2>
+            <p class="form-card__subtitle">Fill out the form and I'll get back to you within 24 hours.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="grid-2" style="gap:1rem;">
+                <div class="form-group">
+                  <label class="form-label" for="name">Your Name</label>
+                  <input class="form-input" type="text" id="name" name="name" placeholder="John Doe" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="email">Email Address</label>
+                  <input class="form-input" type="email" id="email" name="email" placeholder="john@example.com" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subject">Subject</label>
+                <input class="form-input" type="text" id="subject" name="subject" placeholder="Project enquiry / Collab / Internship…" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">What do you need? (optional)</label>
+                <div class="service-options">
+                  <label class="service-option"><input type="checkbox" name="service" value="frontend" /> Frontend Dev</label>
+                  <label class="service-option"><input type="checkbox" name="service" value="backend" /> Backend / API</label>
+                  <label class="service-option"><input type="checkbox" name="service" value="fullstack" /> Full-Stack App</label>
+                  <label class="service-option"><input type="checkbox" name="service" value="uiux" /> UI/UX Design</label>
+                  <label class="service-option"><input type="checkbox" name="service" value="consulting" /> Consulting</label>
+                  <label class="service-option"><input type="checkbox" name="service" value="other" /> Other</label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">Message</label>
+                <textarea class="form-textarea" id="message" name="message" rows="5" placeholder="Tell me about your project, timeline, and budget…" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:1rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Send Message
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" style="background:var(--bg2);">
+      <div class="container">
+        <div class="section-label reveal"><span class="label">FAQ</span></div>
+        <h2 class="display-md reveal delay-1" style="margin-bottom:3rem;">COMMON<br>QUESTIONS</h2>
+
+        <div style="max-width:760px;" class="reveal delay-2">
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              What's your typical turnaround time?
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer"><p>For freelance projects, a typical landing page or marketing site takes 1–2 weeks. Full-stack apps with complex features take 3–8 weeks depending on scope. I always give realistic timelines upfront.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Are you available for remote work?
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer"><p>Yes — 100%. I work with clients across Kenya, Africa, and internationally. I'm comfortable with async communication via email and Slack, and schedule calls across time zones.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              What's your payment process?
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer"><p>For freelance projects I typically take a 50% deposit upfront and 50% on delivery. I accept M-Pesa, bank transfer, and PayPal. Contracts are provided for all engagements.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Can you help with ongoing maintenance?
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer"><p>Yes. I offer monthly retainer packages for hosting, maintenance, security updates, and feature additions. Ask me for details when we chat.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Do you do internships / entry-level roles?
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer"><p>Absolutely — I'm actively looking for internships and junior/mid developer roles, especially remote-friendly positions. Reach out with details and let's talk!</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="grid-3" style="gap:4rem;">
+        <div>
+          <div class="footer__logo">FON<span>.</span></div>
+          <div class="footer__tagline">Code. Create. Connect.</div>
+        </div>
+        <div>
+          <p class="label" style="margin-bottom:1.2rem;">Navigation</p>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label" style="margin-bottom:1.2rem;">Quick Contact</p>
+          <p style="color:var(--muted); font-size:0.8rem; line-height:1.9;">
+            <a href="mailto:finley@talesme.top" style="color:var(--green);">finley@talesme.top</a><br>
+            Kisumu / Nairobi, Kenya<br>
+            <a href="https://talesme.top" target="_blank" rel="noopener" style="color:var(--sky);">talesme.top ↗</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 Finley O. Nyabuga. All rights reserved.</span>
+        <span><a href="https://talesme.top" target="_blank" rel="noopener" style="color:var(--green);">talesme.top</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast"></div>
+  <script src="js/main.js"></script>
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+  <style>
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</body>
+</html>
